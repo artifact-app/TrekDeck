@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>
+(function () { // показать окно согласия до отрисовки страницы, если условия ещё не приняты
+  var ok = false;
+  try { ok = localStorage.getItem('trekdeck-terms') === '2026-11-20'; } catch (e) {}
+  if (!ok) document.documentElement.classList.add('consent-pending');
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrekDeck — Пульт для ПК в твоём телефоне</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="TrekDeck — превращает смартфон в тачпад, клавиатуру и панель буста для ПК. Управление по Wi-Fi без интернета.">
+<meta name="keywords" content="TrekDeck, пульт для ПК, тачпад, буст ОЗУ, буст ЦП, буст FPS, управление компьютером с телефона">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TrekDeck — Пульт для ПК в твоём телефоне">
+<meta property="og:description" content="Управляй компьютером с телефона. Разгоняй в один тап. Тачпад, клавиатура и бусты ОЗУ/ЦП/FPS.">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TrekDeck — Пульт для ПК в твоём телефоне">
+<meta name="twitter:description" content="Управляй компьютером с телефона. Разгоняй в один тап.">
+<link rel="icon" href="data:image/webp;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  /* Layout: тёмно-синий мир с голубым свечением; светло-голубой блок FAQ как контрастная пауза между волнами. */
+  :root {
+    --bg: #0a1122;
+    --bg-2: #0e1a33;
+    --bg-3: #14264d;
+    --line: rgba(125, 200, 255, .16);
+    --line-strong: rgba(125, 200, 255, .34);
+    --text: #e8f3ff;
+    --muted: #9db4d8;
+    --sky: #7dd3fc;
+    --sky-2: #38bdf8;
+    --blue: #3b82f6;
+    --cyan: #22d3ee;
+    --mist: #e7f4ff;
+    --mist-2: #cfe7fb;
+    --mist-card: #f5fbff;
+    --navy: #0a1a3a;
+    --navy-muted: #3a557f;
+    --ink-on-accent: #04112a;
+    --font-display: 'Unbounded', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    --ease: cubic-bezier(.22, .8, .24, 1);
+    --header-h: 68px;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 16px/1.6 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* полоса под системной панелью телефона */
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 60; background: var(--bg);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3, p { margin: 0; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
+
+  .wrap {
+    max-width: 1160px; margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  section { position: relative; padding-block: clamp(64px, 9vw, 112px); scroll-margin-top: var(--header-h); }
+
+  .eyebrow {
+    font: 600 12px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase;
+    color: var(--sky-2); display: inline-flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 8px; border-radius: 3px; transform: skewX(-18deg); background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  h2 {
+    font: 600 clamp(26px, 4vw, 42px)/1.15 var(--font-display); letter-spacing: -.01em;
+    text-wrap: balance; margin-top: 16px;
+  }
+  .lead { color: var(--muted); font-size: clamp(16px, 1.6vw, 18px); max-width: 62ch; margin-top: 16px; text-wrap: pretty; }
+
+  /* ---------- кнопки ---------- */
+  .btn {
+    --pad: 14px 24px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: var(--pad); border-radius: 14px; border: 1px solid transparent;
+    font: 700 15px/1 var(--font-body); text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background-color .3s, border-color .3s, color .3s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary {
+    color: var(--ink-on-accent);
+    background: linear-gradient(120deg, var(--sky) 0%, var(--cyan) 55%, var(--blue) 130%);
+    background-size: 160% 100%; background-position: 0 0;
+    box-shadow: 0 8px 30px -8px rgba(34, 211, 238, .55);
+  }
+  .btn-primary:hover { transform: translateY(-2px); background-position: 100% 0; box-shadow: 0 14px 38px -8px rgba(34, 211, 238, .75); }
+  .btn-ghost { color: var(--text); background: rgba(125, 200, 255, .06); border-color: var(--line-strong); }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: var(--sky); background: rgba(125, 200, 255, .12); box-shadow: 0 10px 30px -10px rgba(56, 189, 248, .5); }
+  .btn-sm { --pad: 11px 18px; font-size: 14px; border-radius: 12px; }
+
+  /* ---------- шапка ---------- */
+  header.top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; height: var(--header-h);
+    background: rgba(10, 17, 34, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent; transition: background-color .4s, border-color .4s;
+  }
+  header.top.scrolled { background: rgba(10, 17, 34, .88); border-bottom-color: var(--line); }
+  .bar { height: var(--header-h); display: flex; align-items: center; gap: 28px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 700 18px/1 var(--font-display); letter-spacing: -.01em; }
+  .brand span b { background: linear-gradient(90deg, var(--sky-2), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
+  .mark { display: grid; grid-template-columns: repeat(3, 8px); gap: 2px; transform: skewX(-12deg); }
+  .mark i { height: 7px; border-radius: 2px; background: var(--blue); }
+  .mark i:nth-child(3n+2) { background: var(--sky-2); }
+  .mark i:nth-child(3n) { background: var(--cyan); }
+  .mark i { animation: tile 3.6s ease-in-out infinite; }
+  .mark i:nth-child(2) { animation-delay: .15s } .mark i:nth-child(3) { animation-delay: .3s }
+  .mark i:nth-child(4) { animation-delay: .45s } .mark i:nth-child(5) { animation-delay: .6s } .mark i:nth-child(6) { animation-delay: .75s }
+  .mark i:nth-child(7) { animation-delay: .9s } .mark i:nth-child(8) { animation-delay: 1.05s } .mark i:nth-child(9) { animation-delay: 1.2s }
+  @keyframes tile { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+  nav.links { display: flex; gap: 4px; margin-left: auto; }
+  nav.links a {
+    position: relative; text-decoration: none; padding: 10px 14px; border-radius: 10px;
+    color: var(--muted); font-weight: 600; font-size: 14.5px; transition: color .3s;
+  }
+  nav.links a::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--sky-2), var(--cyan)); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease);
+  }
+  nav.links a:hover, nav.links a.active { color: var(--text); }
+  nav.links a:hover::after, nav.links a.active::after { transform: scaleX(1); }
+  .bar-cta { display: flex; gap: 10px; }
+  .burger { display: none; margin-left: auto; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(125,200,255,.06); color: var(--text); cursor: pointer; place-items: center; }
+  .burger span, .burger span::before, .burger span::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .35s var(--ease), opacity .3s; position: relative; }
+  .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+  .burger span::before { top: -6px; } .burger span::after { top: 6px; }
+  .burger[aria-expanded="true"] span { background: transparent; }
+  .burger[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+  .burger[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+  .mobile-menu {
+    position: fixed; left: 0; right: 0; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); z-index: 49;
+    background: rgba(10, 17, 34, .97); border-bottom: 1px solid var(--line);
+    padding: 12px max(20px, env(safe-area-inset-right, 0px)) 20px max(20px, env(safe-area-inset-left, 0px));
+    display: grid; gap: 4px; transform: translateY(-12px); opacity: 0; visibility: hidden;
+    transition: transform .4s var(--ease), opacity .3s, visibility 0s .4s;
+  }
+  .mobile-menu.open { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+  .mobile-menu a:not(.btn) { padding: 13px 8px; text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
+  .mobile-menu .btn { margin-top: 10px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: clamp(40px, 6vw, 80px) clamp(70px, 9vw, 120px); overflow: hidden; isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: -2;
+    background:
+      radial-gradient(600px 420px at 78% 38%, rgba(34, 211, 238, .22), transparent 70%),
+      radial-gradient(700px 520px at 12% 0%, rgba(59, 130, 246, .26), transparent 70%);
+  }
+  .hero::after { /* дрейфующая сетка из наклонных плиток, как в логотипе */
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+    background-image:
+      linear-gradient(rgba(125, 200, 255, .07) 1px, transparent 1px),
+      linear-gradient(80deg, rgba(125, 200, 255, .07) 1px, transparent 1px);
+    background-size: 64px 64px; animation: drift 24s linear infinite;
+    -webkit-mask-image: radial-gradient(ellipse at 60% 40%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 60% 40%, #000 0%, transparent 70%);
+  }
+  @keyframes drift { to { background-position: 64px 64px, 64px 64px; } }
+  .glow { position: absolute; z-index: -1; width: 520px; height: 520px; left: var(--mx, 70%); top: var(--my, 30%); translate: -50% -50%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(56, 189, 248, .16), transparent 65%); transition: left .6s var(--ease), top .6s var(--ease); }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .hero h1 {
+    font: 700 clamp(34px, 5.6vw, 66px)/1.06 var(--font-display); letter-spacing: -.02em; margin-top: 22px; text-wrap: balance;
+  }
+  .hero h1 em { font-style: normal; background: linear-gradient(100deg, var(--sky) 10%, var(--cyan) 50%, var(--blue) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lead { font-size: clamp(17px, 1.9vw, 20px); margin-top: 22px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(125, 200, 255, .06); font-size: 13.5px; font-weight: 600; color: var(--muted); }
+  .hero-art { position: relative; display: grid; place-items: center; min-width: 0; }
+  .hero-art img {
+    width: min(100%, 520px); aspect-ratio: 1; object-fit: cover; animation: float 7s ease-in-out infinite;
+    -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%); mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+    filter: drop-shadow(0 0 40px rgba(34, 211, 238, .25));
+  }
+  .ring { position: absolute; inset: 8% 8%; border-radius: 50%; border: 1px dashed var(--line-strong); animation: spin 40s linear infinite; opacity: .6; }
+  .ring.r2 { inset: 0; animation-duration: 60s; animation-direction: reverse; opacity: .35; }
+  @keyframes float { 0%, 100% { transform: translateY(-8px); } 50% { transform: translateY(10px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .rise { animation: rise 1s var(--ease) both; animation-delay: var(--d, 0s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- бегущая лента ---------- */
+  .ribbon { border-block: 1px solid var(--line); background: var(--bg-2); overflow: hidden; padding-block: 18px; }
+  .ribbon-track { display: flex; gap: 48px; width: max-content; animation: marquee 38s linear infinite; }
+  .ribbon:hover .ribbon-track { animation-play-state: paused; }
+  .ribbon span { font: 600 15px/1 var(--font-display); color: var(--muted); display: inline-flex; align-items: center; gap: 48px; white-space: nowrap; }
+  .ribbon span::after { content: ""; width: 20px; height: 8px; border-radius: 3px; transform: skewX(-18deg); background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- о проекте ---------- */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; }
+  .card {
+    position: relative; padding: 28px 26px; border-radius: 22px; min-width: 0;
+    background: linear-gradient(180deg, rgba(20, 38, 77, .75), rgba(14, 26, 51, .75)); border: 1px solid var(--line);
+    transition: transform .5s var(--ease), border-color .4s, box-shadow .5s var(--ease);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s;
+    background: radial-gradient(420px 220px at var(--px, 50%) var(--py, 0%), rgba(56, 189, 248, .18), transparent 70%);
+  }
+  .card:hover { transform: translateY(-6px); border-color: var(--line-strong); box-shadow: 0 24px 50px -24px rgba(34, 211, 238, .4); }
+  .card:hover::before { opacity: 1; }
+  .ico {
+    width: 54px; height: 44px; display: grid; place-items: center; border-radius: 12px; transform: skewX(-10deg);
+    background: linear-gradient(135deg, var(--blue), var(--cyan)); color: var(--ink-on-accent); box-shadow: 0 10px 26px -10px rgba(34, 211, 238, .7);
+  }
+  .ico svg { width: 24px; height: 24px; transform: skewX(10deg); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font: 600 18px/1.25 var(--font-display); margin-top: 22px; letter-spacing: -.01em; }
+  .card p { color: var(--muted); margin-top: 10px; font-size: 15.5px; }
+  .extras { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .extras .chip { color: var(--text); }
+
+  /* ---------- превью ---------- */
+  .preview { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+  .stage { display: grid; grid-template-columns: 1.35fr .65fr; gap: clamp(20px, 4vw, 48px); margin-top: 52px; align-items: center; }
+  .win { border-radius: 20px; border: 1px solid var(--line-strong); background: #0b1428; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 80px -20px rgba(59, 130, 246, .35); overflow: hidden; min-width: 0; transition: transform .6s var(--ease); }
+  .win:hover { transform: translateY(-4px); }
+  .win-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #0e1a33; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); font-weight: 600; }
+  .win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a3f6b; }
+  .win-bar span { margin-left: 8px; }
+  .win-bar em { margin-left: auto; font-style: normal; font-size: 12px; color: #4ade80; display: inline-flex; align-items: center; gap: 6px; }
+  .win-bar em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+  .win-body { padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .win-card { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: #0e1a33; min-width: 0; }
+  .win-card small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+  .kv { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 13px; color: var(--muted); }
+  .kv b { font: 700 16px var(--font-mono); color: var(--cyan); }
+  .kv b.pin { color: var(--sky-2); letter-spacing: 3px; }
+  .meter + .meter { margin-top: 14px; }
+  .meter-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 7px; color: var(--muted); }
+  .meter-top b { font: 700 14px var(--font-mono); color: var(--text); }
+  .track { height: 9px; border-radius: 99px; background: #08101f; border: 1px solid var(--line); overflow: hidden; }
+  .track i { display: block; height: 100%; width: var(--v, 40%); border-radius: 99px; background: linear-gradient(90deg, var(--blue), var(--cyan)); box-shadow: 0 0 12px rgba(34, 211, 238, .55); transition: width 1.2s var(--ease); }
+  .win-boosts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .win-boosts span { text-align: center; padding: 14px 8px; border-radius: 12px; border: 1px solid rgba(59, 130, 246, .5); background: #0d1830; font-weight: 700; font-size: 13.5px; }
+  .win-boosts span:nth-child(2) { border-color: rgba(56,189,248,.55); } .win-boosts span:nth-child(3) { border-color: rgba(34,211,238,.6); }
+  .cap { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  .phone { justify-self: center; width: min(100%, 290px); border-radius: 38px; padding: 12px; background: linear-gradient(160deg, #1c2f5a, #0a1428); border: 1px solid var(--line-strong); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .7), 0 0 70px -20px rgba(34, 211, 238, .35); animation: float 8s ease-in-out infinite; }
+  .screen { border-radius: 28px; background: var(--bg); padding: 18px 14px 12px; display: grid; gap: 12px; }
+  .notch { width: 70px; height: 6px; border-radius: 6px; background: #1d2f57; margin: 0 auto 2px; }
+  .pad { aspect-ratio: 1; border-radius: 16px; border: 1.5px dashed rgba(34, 211, 238, .65); background: rgba(34, 211, 238, .05); position: relative; overflow: hidden; }
+  .pad::after { content: "Тачпад"; position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 12px; color: var(--muted); }
+  .dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, rgba(125, 211, 252, .95), rgba(56, 189, 248, .25) 70%); animation: swipe 6s ease-in-out infinite; }
+  @keyframes swipe { 0% { left: 14%; top: 66%; } 30% { left: 52%; top: 22%; } 55% { left: 74%; top: 56%; } 80% { left: 30%; top: 38%; } 100% { left: 14%; top: 66%; } }
+  .pbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pbtns span { padding: 11px 6px; text-align: center; font-size: 12px; font-weight: 700; border-radius: 12px; background: rgba(59, 130, 246, .18); border: 1px solid rgba(59, 130, 246, .4); }
+  .pnav { display: flex; justify-content: space-around; font-size: 10.5px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
+  .pnav b { color: var(--sky); }
+
+  /* ---------- как это работает ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 48px; counter-reset: step; }
+  .step { position: relative; padding: 30px 26px 26px; border-radius: 22px; border: 1px solid var(--line); background: rgba(14, 26, 51, .6); counter-increment: step; min-width: 0; transition: transform .5s var(--ease), border-color .4s; }
+  .step:hover { transform: translateY(-5px); border-color: var(--line-strong); }
+  .step::before { content: counter(step); display: grid; place-items: center; width: 46px; height: 40px; border-radius: 11px; transform: skewX(-10deg); font: 700 18px var(--font-display); color: var(--ink-on-accent); background: linear-gradient(135deg, var(--sky), var(--blue)); }
+  .step h3 { font: 600 18px/1.3 var(--font-display); margin-top: 20px; }
+  .step p { margin-top: 10px; color: var(--muted); font-size: 15.5px; }
+  .mono { font-family: var(--font-mono); color: var(--sky); font-size: .92em; }
+
+  /* ---------- тарифы ---------- */
+  .plans { background: var(--bg-2); padding-bottom: clamp(96px, 11vw, 150px); }
+  .plans::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(700px 360px at 50% 0%, rgba(59, 130, 246, .2), transparent 70%); }
+  .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 48px; position: relative; }
+  .plan {
+    position: relative; padding: 28px 22px 24px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(20, 38, 77, .85), rgba(11, 20, 40, .85));
+    display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: transform .5s var(--ease), border-color .4s, box-shadow .5s var(--ease);
+  }
+  .plan:hover { transform: translateY(-8px); border-color: var(--sky-2); box-shadow: 0 28px 54px -24px rgba(56, 189, 248, .55); }
+  .plan small { font: 600 11.5px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .plan h3 { font: 600 26px/1.15 var(--font-display); letter-spacing: -.01em; }
+  .plan p { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; flex: 1; }
+  .plan .btn { width: 100%; }
+  .plan.forever { background: linear-gradient(160deg, rgba(34, 211, 238, .22), rgba(59, 130, 246, .2) 60%, rgba(11, 20, 40, .9)); border-color: var(--line-strong); }
+  .plan.forever small { color: var(--sky); }
+  .plan-note { margin-top: 28px; position: relative; display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--muted); font-size: 14.5px; }
+  .plan-note span { display: inline-flex; align-items: center; gap: 10px; }
+  .plan-note span::before { content: ""; width: 14px; height: 7px; border-radius: 2px; transform: skewX(-18deg); background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+
+  /* ---------- волны-переходы ---------- */
+  .wave { position: relative; height: clamp(48px, 7vw, 90px); overflow: hidden; margin-top: -1px; }
+  .wave svg { position: absolute; left: 0; bottom: -1px; width: 200%; height: 100%; animation: wave 22s linear infinite; }
+  .wave.b svg { animation-duration: 30s; animation-direction: reverse; opacity: .55; }
+  .wave.to-light { background: var(--bg-2); } .wave.to-light path { fill: var(--mist); }
+  .wave.to-dark { background: var(--mist); } .wave.to-dark path { fill: var(--bg); }
+  @keyframes wave { to { transform: translateX(-50%); } }
+
+  /* ---------- FAQ (светлый блок) ---------- */
+  .faq { background: var(--mist); color: var(--navy); padding-block: clamp(40px, 6vw, 72px); }
+  .faq .eyebrow { color: #1d6fb8; }
+  .faq .eyebrow::before { background: linear-gradient(90deg, #2563eb, #0891b2); }
+  .faq h2 { color: var(--navy); }
+  .faq .lead { color: var(--navy-muted); }
+  .faq-list { margin-top: 40px; display: grid; gap: 12px; max-width: 860px; }
+  .qa { border-radius: 18px; background: var(--mist-card); border: 1px solid #bcdcf7; transition: border-color .3s, box-shadow .4s var(--ease), background-color .3s; }
+  .qa:hover { border-color: #7dbcec; }
+  .qa.open { border-color: #3b9be0; box-shadow: 0 16px 36px -18px rgba(37, 99, 235, .45); background: #fff; }
+  .qa button {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; text-align: left; padding: 20px 22px; background: none; border: 0; cursor: pointer;
+    font: 700 17px/1.35 var(--font-body); color: var(--navy);
+  }
+  .qa button:focus-visible { outline-color: #2563eb; }
+  .plus { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #dcefff; color: #1d6fb8; transition: transform .45s var(--ease), background-color .3s, color .3s; }
+  .plus svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .qa.open .plus { transform: rotate(135deg); background: linear-gradient(135deg, #2563eb, #0891b2); color: #fff; }
+  .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+  .qa.open .ans { grid-template-rows: 1fr; }
+  .ans > div { overflow: hidden; }
+  .ans p { padding: 0 22px 22px; color: var(--navy-muted); font-size: 16px; max-width: 68ch; }
+  .ans p b { color: var(--navy); }
+
+  /* ---------- Discord ---------- */
+  .discord { padding-top: clamp(72px, 9vw, 112px); }
+  .dc-card {
+    position: relative; overflow: hidden; border-radius: 30px; padding: clamp(32px, 6vw, 64px); border: 1.5px solid transparent;
+    background: linear-gradient(160deg, #10224a, #0b1530) padding-box, linear-gradient(120deg, var(--blue), var(--cyan), var(--sky), var(--blue)) border-box; background-size: 100% 100%, 300% 100%;
+    animation: border-shift 9s linear infinite;
+    display: grid; grid-template-columns: 1.4fr auto; gap: 32px; align-items: center;
+  }
+  @keyframes border-shift { to { background-position: 0 0, 300% 0; } }
+  .dc-card::before { content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(34, 211, 238, .25), transparent 70%); pointer-events: none; }
+  .dc-card h2 { margin-top: 14px; font-size: clamp(26px, 4vw, 40px); }
+  .dc-card p { margin-top: 16px; color: #c3d6f2; font-size: clamp(16px, 1.8vw, 19px); max-width: 52ch; position: relative; }
+  .dc-card .btn { position: relative; --pad: 18px 30px; font-size: 16px; }
+
+  /* ---------- контакты ---------- */
+  .contacts { padding-top: clamp(40px, 6vw, 72px); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
+  .contact { padding: 28px 26px; border-radius: 22px; border: 1px solid var(--line); background: rgba(14, 26, 51, .6); display: grid; gap: 6px; min-width: 0; transition: transform .5s var(--ease), border-color .4s; }
+  .contact:hover { transform: translateY(-5px); border-color: var(--line-strong); }
+  .contact small { font: 600 12px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .contact .val { font: 700 clamp(22px, 3.2vw, 30px)/1.2 var(--font-display); letter-spacing: -.01em; margin-top: 6px; overflow-wrap: anywhere; user-select: all; }
+  .contact .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 30px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+
+  /* ---------- появление при прокрутке (содержимое видно и без неё) ---------- */
+  .js .reveal { opacity: .45; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- адаптив ---------- */
+  @media (max-width: 960px) {
+    nav.links, .bar-cta { display: none; }
+    .burger { display: grid; }
+    .hero-grid, .stage, .dc-card { grid-template-columns: 1fr; }
+    .hero-art { order: -1; max-width: 380px; margin: 0 auto; }
+    .features, .steps { grid-template-columns: 1fr 1fr; }
+    .dc-card .btn { justify-self: start; }
+  }
+  @media (max-width: 640px) {
+    .features, .steps, .contact-grid { grid-template-columns: 1fr; }
+    .win-body { grid-template-columns: 1fr; }
+    .cta-row .btn { flex: 1 1 100%; }
+    .bar { gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+    .js .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- юридические окна ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; background: rgba(5, 10, 22, .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    opacity: 0; transition: opacity .35s var(--ease); }
+  .modal[hidden] { display: none; }
+  .modal.show { opacity: 1; }
+  .modal-box { position: relative; max-width: 860px; margin: clamp(8px, 4vw, 40px) auto; padding: clamp(24px, 5vw, 48px); border-radius: 26px; border: 1px solid var(--line-strong);
+    background: linear-gradient(180deg, #112046, #0b1530); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8), 0 0 80px -30px rgba(59, 130, 246, .5);
+    transform: translateY(24px) scale(.98); transition: transform .45s var(--ease); }
+  .modal.show .modal-box { transform: none; }
+  .modal-x { position: absolute; right: 16px; top: 16px; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(125, 200, 255, .06); color: var(--text); cursor: pointer; display: grid; place-items: center; transition: background-color .3s, border-color .3s, transform .35s var(--ease); }
+  .modal-x:hover { background: rgba(125, 200, 255, .14); border-color: var(--sky); transform: rotate(90deg); }
+  .modal-x svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+  .modal-box h1 { font: 700 clamp(24px, 4vw, 34px)/1.15 var(--font-display); letter-spacing: -.01em; padding-right: 52px; text-wrap: balance; }
+  .modal-box h2 { font: 600 clamp(18px, 2.4vw, 22px)/1.25 var(--font-display); margin: 34px 0 12px; color: var(--sky); text-wrap: balance; }
+  .modal-box h3 { font: 700 16px/1.35 var(--font-body); margin: 22px 0 8px; color: var(--text); }
+  .modal-box p, .modal-box li { color: #b9cdea; font-size: 15.5px; margin: 0 0 12px; }
+  .modal-box p strong, .modal-box li strong { color: var(--text); }
+  .modal-box ul { margin: 0 0 14px; padding-left: 22px; }
+  .modal-box li::marker { color: var(--cyan); }
+  .modal-box a { color: var(--sky); text-underline-offset: 3px; }
+  .modal-box a:hover { color: var(--cyan); }
+  .modal-box .date-info { display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(125, 200, 255, .06); font-size: 13px; color: var(--muted); }
+  .modal-box .date-info strong { color: var(--muted); }
+  .modal-box .note { margin: 18px 0; padding: 18px 20px 6px; border-radius: 16px; border: 1px solid rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .07); }
+  .modal-box .note p, .modal-box .note li { color: #e6d7b0; }
+  .modal-box .note strong { color: #fde68a; }
+  footer button.link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  footer button.link:hover { color: var(--text); }
+  @media (max-width: 640px) { .modal-box { border-radius: 20px; } }
+
+  /* ---------- кнопка «наверх» и уведомление ---------- */
+  .to-top { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 45; width: 50px; height: 50px; border-radius: 16px; border: 0; cursor: pointer;
+    display: grid; place-items: center; color: var(--ink-on-accent); background: linear-gradient(120deg, var(--sky), var(--cyan) 60%, var(--blue) 140%); box-shadow: 0 12px 30px -8px rgba(34, 211, 238, .6);
+    opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .35s, transform .45s var(--ease), visibility 0s .35s; }
+  .to-top.visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .to-top:hover { transform: translateY(-3px); }
+  .to-top svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); z-index: 120; max-width: calc(100% - 32px); padding: 12px 20px; border-radius: 14px; border: 1px solid var(--line-strong);
+    background: rgba(14, 26, 51, .96); color: var(--text); font-weight: 600; font-size: 14.5px; box-shadow: 0 16px 40px -12px rgba(34, 211, 238, .45);
+    opacity: 0; transform: translate(-50%, 24px); pointer-events: none; transition: opacity .3s, transform .45s var(--ease); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast::before { content: ""; display: inline-block; width: 12px; height: 6px; margin-right: 10px; border-radius: 2px; transform: skewX(-18deg); background: linear-gradient(90deg, var(--blue), var(--cyan)); vertical-align: middle; }
+
+  /* ---------- акция −30% ---------- */
+  .promo-pill { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 7px 18px 7px 7px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(14, 26, 51, .7); color: var(--text); text-decoration: none; font-weight: 600; font-size: 14.5px; transition: border-color .3s, transform .4s var(--ease), box-shadow .4s; }
+  .promo-pill:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 10px 30px -12px rgba(34, 211, 238, .6); }
+  .promo-pill .pct { padding: 6px 12px; border-radius: 999px; font: 800 14px/1 var(--font-display); color: var(--ink-on-accent); background: linear-gradient(120deg, var(--sky), var(--cyan) 60%, var(--blue) 140%); }
+  .promo-card { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; gap: clamp(18px, 3vw, 40px); align-items: center; margin-top: 34px; padding: clamp(22px, 3.4vw, 36px); border-radius: 26px; border: 1px solid rgba(34, 211, 238, .5);
+    background: radial-gradient(500px 240px at 0% 0%, rgba(34, 211, 238, .22), transparent 70%), linear-gradient(135deg, #12244d, #0c1630); box-shadow: 0 30px 70px -30px rgba(34, 211, 238, .5); }
+  .promo-big { font: 900 clamp(64px, 11vw, 120px)/.9 var(--font-display); letter-spacing: -.04em; background: linear-gradient(100deg, var(--sky), var(--cyan) 50%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .promo-text small { display: block; font: 800 12.5px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--sky); margin-bottom: 10px; }
+  .promo-text h3 { font: 700 clamp(20px, 2.6vw, 28px)/1.2 var(--font-display); text-wrap: balance; }
+  .promo-text p { color: var(--muted); margin-top: 8px; font-size: 15.5px; }
+  .promo-text p b { color: var(--text); }
+  .count { display: flex; gap: 10px; margin-top: 18px; }
+  .count div { min-width: 64px; padding: 10px 8px 8px; border-radius: 14px; border: 1px solid var(--line-strong); background: rgba(5, 10, 22, .55); text-align: center; }
+  .count b { display: block; font: 800 26px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--text); }
+  .count span { display: block; margin-top: 6px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .plan { position: relative; }
+  .plan-off { position: absolute; top: 14px; right: 14px; padding: 6px 11px; border-radius: 999px; font: 800 13px/1 var(--font-display); color: var(--ink-on-accent); background: linear-gradient(120deg, var(--sky), var(--cyan) 60%, var(--blue) 140%); box-shadow: 0 6px 18px -6px rgba(34, 211, 238, .7); }
+  @media (max-width: 860px) { .promo-card { grid-template-columns: 1fr; text-align: left; } .promo-card .btn { width: 100%; } .count div { flex: 1; min-width: 0; } }
+  @media (prefers-reduced-motion: no-preference) { .promo-pill .pct { animation: pctPulse 2.6s ease-in-out infinite; } @keyframes pctPulse { 50% { box-shadow: 0 0 0 7px rgba(34, 211, 238, .16); } } }
+
+  /* ---------- для чего подойдёт ---------- */
+  .uses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+  .uses .card h3 { margin-top: 18px; }
+  /* ---------- демо интерфейса ---------- */
+  .demo { margin-top: 28px; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(18px, 3vw, 36px); align-items: center; padding: clamp(20px, 3vw, 32px); border-radius: 26px; border: 1px solid var(--line-strong); background: linear-gradient(160deg, rgba(34, 211, 238, .1), rgba(11, 20, 40, .85) 60%); }
+  .demo-cap { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; justify-content: space-between; }
+  .demo-cap b { font: 700 clamp(18px, 2.2vw, 22px)/1.2 var(--font-display); }
+  .demo-cap span { color: var(--muted); font-size: 13.5px; }
+  .dphone { position: relative; max-width: 250px; width: 100%; margin: 0 auto; padding: 14px; border-radius: 30px; border: 2px solid var(--line-strong); background: #0a1328; }
+  .dphone::before { content: ""; display: block; width: 70px; height: 8px; margin: 0 auto 12px; border-radius: 99px; background: #16213f; }
+  .dgrid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dgrid span { display: grid; place-items: center; min-height: 64px; padding: 6px; text-align: center; border-radius: 14px; border: 1px solid var(--line); background: rgba(125, 200, 255, .07); font-weight: 700; font-size: 13px; }
+  .dgrid .fps { animation: tileHit 8s infinite; }
+  .finger { position: absolute; left: 6%; top: 150%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(125, 211, 252, .5); border: 2px solid var(--sky); box-shadow: 0 0 24px rgba(34, 211, 238, .7); animation: fingerMove 8s infinite; pointer-events: none; }
+  .finger::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--cyan); opacity: 0; animation: ripple 8s infinite; }
+  .dpc { border-radius: 16px; border: 1px solid var(--line-strong); background: #0b1530; overflow: hidden; }
+  .dpc-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgba(125, 200, 255, .05); font-size: 12.5px; color: var(--muted); }
+  .dpc-bar i { width: 9px; height: 9px; border-radius: 50%; background: #2b3a63; }
+  .dpc-body { padding: 18px; display: grid; gap: 10px; min-height: 232px; align-content: start; }
+  .dpc-body small { font: 700 11.5px var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--sky); }
+  .dlog { display: grid; gap: 8px; margin-top: 4px; }
+  .dlog div { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(125, 200, 255, .06); font-size: 14.5px; opacity: 0; transform: translateX(-10px); }
+  .dlog div:nth-child(1) { animation: logIn1 8s infinite; } .dlog div:nth-child(2) { animation: logIn2 8s infinite; } .dlog div:nth-child(3) { animation: logIn3 8s infinite; }
+  .dlog div::before { content: "✓"; color: var(--cyan); font-weight: 800; margin-right: 10px; }
+  .ddone { margin-top: 6px; padding: 12px 16px; border-radius: 14px; font-weight: 800; color: var(--ink-on-accent); background: linear-gradient(120deg, var(--sky), var(--cyan) 60%, var(--blue) 140%); opacity: 0; animation: doneIn 8s infinite; }
+  @keyframes fingerMove { 0% { left: 6%; top: 150%; opacity: 0; } 8% { opacity: 1; } 24% { left: 76%; top: 78%; } 28% { left: 76%; top: 78%; transform: scale(.82); } 32% { transform: scale(1); } 88% { left: 76%; top: 78%; opacity: 1; } 96%, 100% { left: 76%; top: 78%; opacity: 0; } }
+  @keyframes ripple { 0%, 27% { opacity: 0; transform: scale(1); } 29% { opacity: .9; transform: scale(1); } 42% { opacity: 0; transform: scale(2.6); } 100% { opacity: 0; } }
+  @keyframes tileHit { 0%, 27% { background: rgba(125, 200, 255, .07); border-color: var(--line); } 30%, 90% { background: linear-gradient(120deg, var(--sky), var(--cyan) 60%, var(--blue) 140%); color: var(--ink-on-accent); border-color: transparent; } 100% { background: rgba(125, 200, 255, .07); border-color: var(--line); } }
+  @keyframes logIn1 { 0%, 34% { opacity: 0; transform: translateX(-10px); } 40%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes logIn2 { 0%, 44% { opacity: 0; transform: translateX(-10px); } 50%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes logIn3 { 0%, 54% { opacity: 0; transform: translateX(-10px); } 60%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes doneIn { 0%, 64% { opacity: 0; transform: translateY(8px); } 70%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .finger { display: none; } .dlog div, .ddone { animation: none; opacity: 1; transform: none; } .dgrid .fps { animation: none; } }
+  /* ---------- требования и сравнение ---------- */
+  .sub-h { font: 700 clamp(20px, 2.6vw, 26px)/1.2 var(--font-display); margin-top: clamp(48px, 6vw, 72px); letter-spacing: -.01em; }
+  .reqs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .req { padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(125, 200, 255, .05); }
+  .req b { display: block; font: 700 16px/1.3 var(--font-display); }
+  .req span { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
+  .cmp { margin-top: 22px; border-radius: 22px; border: 1px solid var(--line-strong); overflow: hidden; background: rgba(11, 20, 40, .6); }
+  .cmp-row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; align-items: center; }
+  .cmp-row + .cmp-row { border-top: 1px solid var(--line); }
+  .cmp-row > div { padding: 15px 20px; font-size: 15px; }
+  .cmp-row > div:nth-child(2) { font-weight: 700; background: rgba(34, 211, 238, .08); }
+  .cmp-row > div:nth-child(3) { color: var(--muted); }
+  .cmp-head > div { font: 700 12.5px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--sky); background: rgba(125, 200, 255, .07) !important; }
+  .cmp .yes::before { content: "✓"; color: var(--cyan); font-weight: 900; margin-right: 10px; }
+  .cmp-note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+  /* ---------- гарантия ---------- */
+  .guarantee { margin-top: 34px; display: grid; grid-template-columns: auto 1fr auto; gap: clamp(16px, 3vw, 30px); align-items: center; padding: clamp(20px, 3vw, 30px); border-radius: 24px; border: 1px solid var(--line-strong); background: linear-gradient(135deg, rgba(34, 211, 238, .14), rgba(11, 20, 40, .85)); }
+  .guarantee .gi { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue), var(--cyan)); color: var(--ink-on-accent); }
+  .guarantee .gi svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .guarantee h3 { font: 700 clamp(19px, 2.4vw, 24px)/1.2 var(--font-display); }
+  .guarantee p { color: var(--muted); margin-top: 8px; font-size: 15.5px; }
+  .guarantee p b { color: var(--text); }
+  /* ---------- схема SmartScreen в FAQ ---------- */
+  .ss { margin: 4px 22px 22px; max-width: 520px; }
+  .ans .ss p { padding: 0; max-width: none; }
+  .ans .ss .ss-st p { color: #fff; }
+  .ans .ss .ss-note { margin-top: 8px; font-size: 13px; color: var(--navy-muted); opacity: 1; }
+  .ss-win { position: relative; height: 258px; border-radius: 10px; overflow: hidden; background: #0f5aa8; color: #fff; box-shadow: 0 16px 40px -18px rgba(10, 26, 58, .6); }
+  .ss-st { position: absolute; inset: 0; padding: 22px 24px; }
+  .ss-st h4 { font: 700 19px/1.25 var(--font-body); }
+  .ss-st p { margin-top: 12px; font-size: 14px; line-height: 1.5; opacity: .92; color: #fff; }
+  .ss-st .lnk { display: inline-block; margin-top: 12px; font-size: 14px; text-decoration: underline; }
+  .ss-st .btns { position: absolute; left: 24px; right: 24px; bottom: 20px; display: flex; gap: 10px; justify-content: flex-end; }
+  .ss-st .btns span { padding: 9px 16px; font-size: 14px; border: 1px solid rgba(255, 255, 255, .7); }
+  .ss-1 { animation: ss1 7s infinite; } .ss-2 { animation: ss2 7s infinite; }
+  .ss-2 .btns span:first-child { animation: ssBtn 7s infinite; }
+  .ss-ptr { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(255, 255, 255, .45); border: 2px solid #fff; animation: ssPtr 7s infinite; pointer-events: none; }
+  .ss-cap { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-top: 12px; font-size: 14.5px; }
+  .ss-cap b { color: var(--navy); }
+  .ss-note { margin-top: 8px; font-size: 13px; opacity: .75; }
+  @keyframes ss1 { 0%, 42% { opacity: 1; } 48%, 94% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes ss2 { 0%, 42% { opacity: 0; } 48%, 92% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @keyframes ssBtn { 0%, 80% { background: transparent; color: #fff; } 84%, 92% { background: #fff; color: #0f5aa8; } 100% { background: transparent; } }
+  @keyframes ssPtr { 0% { left: 55%; top: 90%; opacity: 0; } 10% { opacity: 1; } 30% { left: 50px; top: 183px; opacity: 1; } 36% { left: 50px; top: 183px; transform: scale(.8); } 42% { left: 50px; top: 183px; transform: scale(1); } 52% { left: 60%; top: 62%; opacity: 1; } 72% { left: 62%; top: 82%; } 82% { left: 62%; top: 82%; transform: scale(.8); } 88% { left: 62%; top: 82%; transform: scale(1); } 94% { opacity: 0; } 100% { left: 55%; top: 90%; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ss-1, .ss-2, .ss-ptr, .ss-2 .btns span:first-child { animation: none; } .ss-1 { opacity: 0; } .ss-2 { opacity: 1; } .ss-ptr { display: none; } }
+  /* ---------- плавающая кнопка Telegram ---------- */
+  .tg-fab { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 46; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #2aa3e8, #1d6fb8); box-shadow: 0 12px 30px -8px rgba(42, 163, 232, .7); transition: transform .35s var(--ease), box-shadow .35s; }
+  .tg-fab:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 18px 36px -8px rgba(42, 163, 232, .85); }
+  .tg-fab svg { width: 26px; height: 26px; fill: currentColor; margin-left: -2px; }
+  .tg-fab span { position: absolute; right: 64px; padding: 8px 12px; border-radius: 10px; background: rgba(14, 26, 51, .96); border: 1px solid var(--line-strong); font-size: 13.5px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(8px); pointer-events: none; transition: opacity .3s, transform .35s var(--ease); }
+  .tg-fab:hover span, .tg-fab:focus-visible span { opacity: 1; transform: none; }
+  .to-top { bottom: calc(max(18px, env(safe-area-inset-bottom, 0px)) + 66px); right: calc(max(18px, env(safe-area-inset-right, 0px)) + 2px); width: 50px; height: 50px; }
+  @media (max-width: 960px) { .uses, .reqs { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .demo { grid-template-columns: 1fr; } .guarantee { grid-template-columns: 1fr; } .guarantee .btn { width: 100%; } }
+  @media (max-width: 560px) { .uses, .reqs { grid-template-columns: 1fr; } .cmp-row > div { padding: 12px 12px; font-size: 13.5px; } .cmp-head > div { font-size: 11px; letter-spacing: .06em; } .cmp-row { grid-template-columns: 1.2fr 1fr 1fr; } }
+
+  /* ---------- окно согласия с условиями ---------- */
+  .gate { display: none; position: fixed; inset: 0; z-index: 90; overflow-y: auto; place-items: center; padding: 16px; background: rgba(5, 10, 22, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  html.consent-pending .gate { display: grid; }
+  html.consent-pending body { overflow: hidden; }
+  .gate-box { width: 100%; max-width: 560px; margin: auto; padding: clamp(24px, 5vw, 40px); border-radius: 26px; border: 1px solid var(--line-strong); background: linear-gradient(180deg, #112046, #0b1530); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8), 0 0 80px -30px rgba(59, 130, 246, .5); }
+  .gate-box .gi { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue), var(--cyan)); color: var(--ink-on-accent); }
+  .gate-box .gi svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .gate-box h2 { font: 700 clamp(22px, 4vw, 28px)/1.2 var(--font-display); margin-top: 20px; }
+  .gate-box p { color: var(--muted); margin-top: 12px; font-size: 15.5px; }
+  .gate-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
+  .gate-links button { background: none; border: 0; padding: 0; cursor: pointer; font: 600 15px var(--font-body); color: var(--sky); text-decoration: underline; text-underline-offset: 3px; }
+  .gate-links button:hover { color: var(--cyan); }
+  .gate-check { display: flex; gap: 12px; align-items: flex-start; margin-top: 22px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-strong); background: rgba(125, 200, 255, .06); cursor: pointer; font-size: 15px; line-height: 1.45; }
+  .gate-check input { width: 20px; height: 20px; margin-top: 1px; flex: none; accent-color: #22d3ee; cursor: pointer; }
+  .gate-actions { display: grid; gap: 10px; margin-top: 18px; }
+  .gate-actions .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+  .gate-msg { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .08); color: #fde68a; font-size: 14.5px; }
+  .gate-msg.show { display: block; }
+</style>
+
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#hero" data-go><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Trek<b>Deck</b></span></a>
+    <nav class="links" aria-label="Разделы">
+      <a href="#about" data-go>О проекте</a>
+      <a href="#preview" data-go>Интерфейс</a>
+      <a href="#plans" data-go>Тарифы</a>
+      <a href="#faq" data-go>FAQ</a>
+      <a href="#contacts" data-go>Контакты</a>
+    </nav>
+    <div class="bar-cta">
+      <a class="btn btn-ghost btn-sm" href="https://discord.gg/7prNTgHnE" target="_blank" rel="noopener noreferrer">Наш Discord</a>
+      <a class="btn btn-primary btn-sm" href="https://funpay.com/users/22153201/" target="_blank" rel="noopener noreferrer">Купить</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mm"><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mm">
+  <a href="#about" data-go>О проекте</a>
+  <a href="#preview" data-go>Интерфейс</a>
+  <a href="#plans" data-go>Тарифы</a>
+  <a href="#faq" data-go>FAQ</a>
+  <a href="#contacts" data-go>Контакты</a>
+  <a class="btn btn-primary" href="https://funpay.com/users/22153201/" target="_blank" rel="noopener noreferrer">Купить подписку</a>
+  <a class="btn btn-ghost" href="https://discord.gg/7prNTgHnE" target="_blank" rel="noopener noreferrer">Наш Discord</a>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero" style="scroll-margin-top:0">
+    <div class="glow" id="glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <a class="promo-pill rise" href="#plans" data-go data-promo><span class="pct">−30%</span><span>Спецакция на любой тариф · до 1 января 2027</span></a><br>
+        <span class="eyebrow rise">Пульт для ПК в твоём телефоне</span>
+        <h1 class="rise" style="--d:.08s">Управляй компьютером с телефона. <em>Разгоняй в один тап.</em></h1>
+        <p class="lead rise" style="--d:.18s">TrekDeck превращает смартфон в тачпад, клавиатуру и панель кнопок для ПК. Внутри три буста: ОЗУ, ЦП и FPS.</p>
+        <div class="cta-row rise" style="--d:.28s">
+          <a class="btn btn-primary" href="https://funpay.com/users/22153201/" target="_blank" rel="noopener noreferrer">Купить подписку</a>
+          <a class="btn btn-ghost" href="https://discord.gg/7prNTgHnE" target="_blank" rel="noopener noreferrer">Наш Discord</a>
+        </div>
+        <div class="chips rise" style="--d:.38s">
+          <span class="chip">Windows 10 / 11</span><span class="chip">Android и браузер телефона</span><span class="chip">Через домашний Wi‑Fi</span>
+        </div>
+      </div>
+      <div class="hero-art rise" style="--d:.2s">
+        <span class="ring r2" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+        <img src="data:image/webp;base64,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" alt="Логотип TrekDeck: сетка из девяти светящихся голубых плиток" width="520" height="520">
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>Тачпад</span><span>Свои кнопки</span><span>Ввод текста</span><span>Буст ОЗУ</span><span>Буст ЦП</span><span>Буст FPS</span><span>Мониторинг</span><span>Список процессов</span>
+      <span>Тачпад</span><span>Свои кнопки</span><span>Ввод текста</span><span>Буст ОЗУ</span><span>Буст ЦП</span><span>Буст FPS</span><span>Мониторинг</span><span>Список процессов</span>
+    </div>
+  </div>
+
+  <!-- О ПРОЕКТЕ -->
+  <section id="about">
+    <div class="wrap">
+      <span class="eyebrow reveal">О проекте</span>
+      <h2 class="reveal" style="--d:.05s">Всё, что нужно, чтобы не вставать с дивана</h2>
+      <p class="lead reveal" style="--d:.1s">TrekDeck состоит из программы для Windows и пульта на телефоне. Программа работает на ПК и принимает команды по вашей домашней Wi‑Fi сети. Интернет для управления не нужен.</p>
+
+      <div class="features">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="1.6"/></svg></div>
+          <h3>Тачпад</h3>
+          <p>Водите пальцем, и курсор двигается. Тап — клик, два пальца — прокрутка, отдельные кнопки левого и правого клика.</p>
+        </article>
+        <article class="card reveal" style="--d:.07s">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></div>
+          <h3>Свои кнопки</h3>
+          <p>Сетка кнопок с горячими клавишами, текстом, ссылками и бустом. Список лежит в файле на ПК, поэтому его легко менять.</p>
+        </article>
+        <article class="card reveal" style="--d:.14s">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7 14h10"/></svg></div>
+          <h3>Клавиатура и текст</h3>
+          <p>Печатайте текст с телефона прямо на ПК, жмите Alt+Tab, Win, Esc, меняйте громкость. Русский текст тоже работает.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4M12 7V4M16 7V4M8 20v-3M12 20v-3M16 20v-3"/></svg></div>
+          <h3>Буст ОЗУ</h3>
+          <p>Возвращает системе неиспользуемую память процессов. В ответе видно, сколько мегабайт освободилось.</p>
+        </article>
+        <article class="card reveal" style="--d:.07s">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+          <h3>Буст ЦП</h3>
+          <p>Находит тяжёлые фоновые программы и понижает им приоритет, а активному окну повышает. Ничего не закрывается.</p>
+        </article>
+        <article class="card reveal" style="--d:.14s">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></div>
+          <h3>Буст FPS</h3>
+          <p>Сбрасывает DNS-кэш, включает схему питания «Высокая производительность» и чистит папку temp.</p>
+        </article>
+      </div>
+      <div class="extras reveal">
+        <span class="chip">Загрузка ЦП и ОЗУ в реальном времени</span>
+        <span class="chip">Список процессов и завершение</span>
+        <span class="chip">Выключение монитора</span>
+        <span class="chip">Доступ по PIN-коду</span>
+        <span class="chip">Автопереподключение каждые 5 секунд</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДЛЯ ЧЕГО ПОДОЙДЁТ -->
+  <section id="uses">
+    <div class="wrap">
+      <span class="eyebrow reveal">Сценарии</span>
+      <h2 class="reveal" style="--d:.05s">Для чего подойдёт</h2>
+      <div class="uses">
+        <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 13v-2a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2"/><path d="M5 13h14v4H5zM7 17v2M17 17v2"/></svg></div><h3>Диванный геймер</h3><p>Громкость, пауза, Alt+Tab и тачпад. Игры и медиа без вставания с дивана.</p></article>
+        <article class="card reveal" style="--d:.07s"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/></svg></div><h3>Стример</h3><p>Свои кнопки с горячими клавишами: смена сцен в OBS, звук и любые хоткеи в один тап.</p></article>
+        <article class="card reveal" style="--d:.14s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Геймер</h3><p>Буст ОЗУ, ЦП и FPS в один тап перед каткой, прямо с телефона.</p></article>
+        <article class="card reveal" style="--d:.21s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Мониторинг</h3><p>Загрузка ЦП и ОЗУ и список процессов на телефоне, без Alt+Tab.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИНТЕРФЕЙС -->
+  <section class="preview" id="preview">
+    <div class="wrap">
+      <span class="eyebrow reveal">Интерфейс</span>
+      <h2 class="reveal" style="--d:.05s">Тёмный неон на ПК и в телефоне</h2>
+      <p class="lead reveal" style="--d:.1s">Слева окно программы на компьютере: адрес, PIN и нагрузка системы. Справа пульт на телефоне.</p>
+      <div class="stage">
+        <div class="reveal">
+          <div class="win" role="img" aria-label="Окно программы TrekDeck: IP-адрес, PIN, загрузка процессора и памяти, три кнопки буста">
+            <div class="win-bar"><i></i><i></i><i></i><span>TrekDeck</span><em>Подписка активна</em></div>
+            <div class="win-body">
+              <div class="win-card">
+                <small>Подключение телефона</small>
+                <div class="kv"><span>IP-адрес ПК</span><b>192.168.1.42</b></div>
+                <div class="kv"><span>PIN-код</span><b class="pin">••••••</b></div>
+              </div>
+              <div class="win-card">
+                <small>Мониторинг</small>
+                <div class="meter"><div class="meter-top"><span>Процессор</span><b data-num="cpu">37%</b></div><div class="track"><i data-bar="cpu" style="--v:37%"></i></div></div>
+                <div class="meter"><div class="meter-top"><span>Память</span><b data-num="ram">62%</b></div><div class="track"><i data-bar="ram" style="--v:62%"></i></div></div>
+              </div>
+              <div class="win-boosts"><span>Буст ОЗУ</span><span>Буст ЦП</span><span>Буст FPS</span></div>
+            </div>
+          </div>
+          <p class="cap">Значения в окне показаны для примера.</p>
+        </div>
+        <div class="reveal" style="--d:.12s">
+          <div class="phone" role="img" aria-label="Пульт TrekDeck на телефоне: тачпад и кнопки">
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="pad"><span class="dot"></span></div>
+              <div class="pbtns"><span>Громкость +</span><span>Alt+Tab</span><span>Копировать</span><span>Буст ОЗУ</span></div>
+              <div class="pnav"><b>Тачпад</b><span>Кнопки</span><span>Настройки</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="demo reveal" role="img" aria-label="Анимация: тап по кнопке «Буст FPS» на телефоне запускает буст на ПК">
+        <div class="demo-cap"><b>Как это выглядит в работе</b><span>Анимация для примера: тап по кнопке на телефоне, результат в окне программы</span></div>
+        <div class="dphone">
+          <div class="dgrid"><span>Alt+Tab</span><span>Громкость +</span><span>Буст ОЗУ</span><span class="fps">Буст FPS</span><i class="finger"></i></div>
+        </div>
+        <div class="dpc">
+          <div class="dpc-bar"><i></i><i></i><i></i>&nbsp;TrekDeck</div>
+          <div class="dpc-body"><small>Буст FPS</small>
+            <div class="dlog"><div>Сброс DNS-кэша</div><div>Схема питания «Высокая производительность»</div><div>Очистка папки temp</div></div>
+            <div class="ddone">Буст FPS выполнен</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ЭТО РАБОТАЕТ -->
+  <section id="how">
+    <div class="wrap">
+      <span class="eyebrow reveal">Как это работает</span>
+      <h2 class="reveal" style="--d:.05s">Три шага до пульта</h2>
+      <div class="steps">
+        <article class="step reveal">
+          <h3>Запусти программу и введи ключ</h3>
+          <p>Установи TrekDeck на ПК и введи ключ активации. Он привязывается к этому компьютеру, и повторно вводить его не нужно.</p>
+        </article>
+        <article class="step reveal" style="--d:.08s">
+          <h3>Подключи телефон</h3>
+          <p>Телефон и ПК должны быть в одной Wi‑Fi сети. Введи IP-адрес и PIN из окна программы в приложении или на странице <span class="mono">/remote</span> в браузере.</p>
+        </article>
+        <article class="step reveal" style="--d:.16s">
+          <h3>Управляй и разгоняй</h3>
+          <p>Двигай курсор, жми кнопки, печатай текст. Перед игрой запусти буст ОЗУ, ЦП или FPS прямо с телефона.</p>
+        </article>
+      </div>
+
+      <h3 class="sub-h reveal">Системные требования</h3>
+      <div class="reqs">
+        <div class="req reveal"><b>Windows 10 / 11</b><span>64-bit</span></div>
+        <div class="req reveal" style="--d:.06s"><b>Android 8.0+</b><span>или любой браузер телефона</span></div>
+        <div class="req reveal" style="--d:.12s"><b>Wi‑Fi</b><span>лучше 5 ГГц: тачпад отзывчивее</span></div>
+        <div class="req reveal" style="--d:.18s"><b>Интернет не нужен</b><span>управление работает по домашней сети</span></div>
+      </div>
+
+      <h3 class="sub-h reveal">Чем отличается от обычных пультов</h3>
+      <div class="cmp reveal">
+        <div class="cmp-row cmp-head"><div>Возможность</div><div>TrekDeck</div><div>Бесплатные</div></div>
+        <div class="cmp-row"><div>Бусты ОЗУ, ЦП и FPS</div><div class="yes">Есть</div><div>Обычно нет</div></div>
+        <div class="cmp-row"><div>Свои кнопки и горячие клавиши</div><div class="yes">Есть</div><div>Не всегда</div></div>
+        <div class="cmp-row"><div>Интерфейс на русском</div><div class="yes">Есть</div><div>Не всегда</div></div>
+        <div class="cmp-row"><div>Тёмная неоновая тема</div><div class="yes">Есть</div><div>По-разному</div></div>
+        <div class="cmp-row"><div>Доступ по PIN-коду</div><div class="yes">Есть</div><div>По-разному</div></div>
+      </div>
+      <p class="cmp-note">Сравнение с типичными бесплатными приложениями-пультами. У конкретных программ набор функций может отличаться.</p>
+    </div>
+  </section>
+
+  <!-- ТАРИФЫ -->
+  <section class="plans" id="plans">
+    <div class="wrap">
+      <span class="eyebrow reveal">Тарифы</span>
+      <h2 class="reveal" style="--d:.05s">Выбери срок подписки</h2>
+      <p class="lead reveal" style="--d:.1s">Цены и оплата указаны на FunPay. Нажми «Купить», выбери нужный срок и получи ключ активации.</p>
+      <div class="promo-card reveal" data-promo>
+        <div class="promo-big" aria-hidden="true">−30%</div>
+        <div class="promo-text">
+          <small>Спецакция</small>
+          <h3>Скидка 30% на любой тариф</h3>
+          <p>Предложение действует <b>до 1 января 2027 года</b>. Подписки на 1, 3, 6, 12 месяцев и ключ навсегда.</p>
+          <div class="count" id="count" role="timer" aria-label="Время до конца акции">
+            <div><b id="cd">0</b><span>дней</span></div><div><b id="ch">00</b><span>часов</span></div><div><b id="cm">00</b><span>минут</span></div><div><b id="cs">00</b><span>секунд</span></div>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="https://funpay.com/users/22153201/" target="_blank" rel="noopener noreferrer">Купить со скидкой</a>
+      </div>
+      <div class="plan-grid">
+        <article class="plan reveal"><span class="plan-off" data-promo>−30%</span><small>Старт</small><h3>1 месяц</h3><p>Попробовать TrekDeck и оценить все функции.</p><a class="btn btn-ghost" href="https://funpay.com/lots/offer?id=81818433" target="_blank" rel="noopener noreferrer">Купить</a></article>
+        <article class="plan reveal" style="--d:.06s"><span class="plan-off" data-promo>−30%</span><small>Сезон</small><h3>3 месяца</h3><p>Подписка на один сезон игр.</p><a class="btn btn-ghost" href="https://funpay.com/lots/offer?id=81818527" target="_blank" rel="noopener noreferrer">Купить</a></article>
+        <article class="plan reveal" style="--d:.12s"><span class="plan-off" data-promo>−30%</span><small>Полгода</small><h3>6 месяцев</h3><p>Пульт и бусты на полгода без продлений.</p><a class="btn btn-ghost" href="https://funpay.com/lots/offer?id=81819333" target="_blank" rel="noopener noreferrer">Купить</a></article>
+        <article class="plan reveal" style="--d:.18s"><span class="plan-off" data-promo>−30%</span><small>Год</small><h3>12 месяцев</h3><p>Один платёж на целый год.</p><a class="btn btn-ghost" href="https://funpay.com/lots/offer?id=81819784" target="_blank" rel="noopener noreferrer">Купить</a></article>
+        <article class="plan forever reveal" style="--d:.24s"><span class="plan-off" data-promo>−30%</span><small>Без срока</small><h3>Навсегда</h3><p>Ключ без ограничения по времени.</p><a class="btn btn-primary" href="https://funpay.com/lots/offer?id=81819916" target="_blank" rel="noopener noreferrer">Купить</a></article>
+      </div>
+      <div class="plan-note reveal">
+        <span>Во всех тарифах доступны все функции</span>
+        <span>Один ключ работает на одном ПК</span>
+        <span>Срок считается с момента активации</span>
+      </div>
+
+      <div class="guarantee reveal">
+        <div class="gi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+        <div><h3>Гарантия возврата</h3><p>Если TrekDeck не запустится, а техподдержка не поможет решить проблему, <b>вернём деньги через FunPay без вопросов</b>.</p></div>
+        <button class="btn btn-ghost" type="button" data-modal="termsModal">Условия возврата</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave to-light" aria-hidden="true">
+    <svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 50 C240 0 480 90 720 45 S1200 5 1440 50 C1680 0 1920 90 2160 45 S2640 5 2880 50 V90 H0 Z"/></svg>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <span class="eyebrow reveal">FAQ</span>
+      <h2 class="reveal" style="--d:.05s">Частые вопросы</h2>
+      <p class="lead reveal" style="--d:.1s">Не нашёл ответ? Напиши в Telegram или заходи в Discord, всё объясню.</p>
+      <div class="faq-list">
+        <div class="qa open reveal"><button type="button" aria-expanded="true"><span>Что такое TrekDeck?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Это программа для Windows и пульт на телефоне. Телефон работает как тачпад, клавиатура и панель кнопок для компьютера. Ещё в программе есть бусты ОЗУ, ЦП и FPS, которые запускаются одним нажатием.</p></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Что нужно для работы?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Компьютер с <b>Windows 10 или 11</b> и телефон в той же Wi‑Fi сети. Пульт открывается в Android-приложении или на странице в браузере телефона. Интернет для самого управления не нужен.</p></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Как подключить телефон?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Запусти TrekDeck на ПК. В окне программы будут <b>IP-адрес и PIN-код</b>. Введи их в приложении на телефоне или открой в браузере адрес вида <span class="mono" style="color:#1d6fb8">http://192.168.1.42:8080/remote</span> и введи PIN. Данные сохранятся, дальше подключение пойдёт автоматически.</p></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Как работает ключ активации?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>При первом запуске программа просит ключ. После ввода ключ привязывается к вашему компьютеру и запоминается, поэтому повторно вводить его не придётся. Срок подписки считается с момента активации. Если ключ уже занят другим ПК, программа покажет ошибку.</p></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Можно ли перенести ключ на другой компьютер?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Напиши мне в Telegram <b>@D4KRUT</b>, разберёмся, как это сделать.</p></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Безопасны ли бусты?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Бусты используют штатные функции Windows. <b>ОЗУ</b> освобождает неиспользуемую память, <b>ЦП</b> меняет приоритеты и ничего не закрывает, <b>FPS</b> сбрасывает DNS, включает схему питания «Высокая производительность» и удаляет временные файлы из папки temp. Для полного эффекта запускай программу от имени администратора. Доступ с телефона защищён PIN-кодом.</p></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Windows показывает предупреждение при запуске</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Программа пока не имеет платной цифровой подписи издателя, поэтому SmartScreen может написать «Неизвестный издатель». Нажми <b>«Подробнее»</b>, затем <b>«Выполнить в любом случае»</b>.</p><div class="ss" role="img" aria-label="Схема: в окне SmartScreen нажать «Подробнее», затем «Выполнить в любом случае»">
+          <div class="ss-win">
+            <div class="ss-st ss-1"><h4>Система Windows защитила ваш компьютер</h4><p>Microsoft Defender SmartScreen предотвратил запуск неопознанного приложения. Запуск этого приложения может подвергнуть ваш ПК риску.</p><span class="lnk">Подробнее</span><div class="btns"><span>Не запускать</span></div></div>
+            <div class="ss-st ss-2"><h4>Система Windows защитила ваш компьютер</h4><p>Приложение: TrekDeck.exe<br>Издатель: Неизвестный издатель</p><div class="btns"><span>Выполнить в любом случае</span><span>Не запускать</span></div></div>
+            <i class="ss-ptr"></i>
+          </div>
+          <div class="ss-cap"><span><b>1.</b> Нажми «Подробнее»</span><span><b>2.</b> Нажми «Выполнить в любом случае»</span></div>
+          <p class="ss-note">Схема для наглядности. Внешний вид окна зависит от версии Windows.</p>
+        </div></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Какие есть тарифы?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Доступны подписки на <b>1, 3, 6 и 12 месяцев</b> и ключ <b>навсегда</b>. Функции во всех тарифах одинаковые, отличается только срок.</p></div></div></div>
+        <div class="qa reveal"><button type="button" aria-expanded="false"><span>Как купить?</span><span class="plus"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></span></button><div class="ans"><div><p>Нажми «Купить» на этой странице. Откроется мой профиль на FunPay, где можно выбрать нужный срок и оплатить. Вопросы по покупке можно задать в Telegram или Discord.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wave to-dark" aria-hidden="true">
+    <svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 40 C240 90 480 0 720 45 S1200 85 1440 40 C1680 90 1920 0 2160 45 S2640 85 2880 40 V90 H0 Z"/></svg>
+  </div>
+
+  <!-- DISCORD -->
+  <section class="discord" id="discord">
+    <div class="wrap">
+      <div class="dc-card reveal">
+        <div>
+          <span class="eyebrow">Сообщество</span>
+          <h2>Мур-мяу!</h2>
+          <p>Друг, если ты зайдёшь на дискорд сервер, то ты очень поддержишь меня.</p>
+        </div>
+        <a class="btn btn-primary" href="https://discord.gg/7prNTgHnE" target="_blank" rel="noopener noreferrer">Наш Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="contacts" id="contacts">
+    <div class="wrap">
+      <span class="eyebrow reveal">Контакты</span>
+      <h2 class="reveal" style="--d:.05s">Связаться со мной</h2>
+      <div class="contact-grid">
+        <article class="contact reveal">
+          <small>Телефон</small>
+          <div class="val" id="phone">+7 (999) 917-53-65</div>
+          <div class="row">
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="#phone">Скопировать</button>
+            <a class="btn btn-ghost btn-sm" href="tel:+79999175365">Позвонить</a>
+          </div>
+        </article>
+        <article class="contact reveal" style="--d:.08s">
+          <small>Telegram</small>
+          <div class="val" id="tg">@D4KRUT</div>
+          <div class="row">
+            <a class="btn btn-primary btn-sm" href="https://t.me/D4KRUT" target="_blank" rel="noopener noreferrer">Написать</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-copy="#tg">Скопировать</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 TrekDeck. Все права защищены.</span>
+    <nav aria-label="Нижнее меню">
+      <a href="#about" data-go>О проекте</a><a href="#plans" data-go>Тарифы</a><a href="#faq" data-go>FAQ</a>
+      <a href="https://funpay.com/users/22153201/" target="_blank" rel="noopener noreferrer">FunPay</a>
+      <a href="https://discord.gg/7prNTgHnE" target="_blank" rel="noopener noreferrer">Discord</a>
+      <button class="link" type="button" data-modal="privacyModal">Политика конфиденциальности</button>
+      <button class="link" type="button" data-modal="termsModal">Пользовательское соглашение</button>
+    </nav>
+  </div>
+</footer>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" aria-describedby="gateD">
+  <div class="gate-box">
+    <div class="gi"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+    <h2 id="gateT">Перед началом</h2>
+    <p id="gateD">Чтобы продолжить, прочитай и прими Пользовательское соглашение. Там описаны лицензия, подписка, возврат средств и перенос ключа. Это нужно сделать один раз.</p>
+    <div class="gate-links">
+      <button type="button" data-modal="termsModal">Пользовательское соглашение</button>
+      <button type="button" data-modal="privacyModal">Политика конфиденциальности</button>
+    </div>
+    <label class="gate-check"><input type="checkbox" id="gateCheck"><span>Я прочитал(а) Пользовательское соглашение и Политику конфиденциальности и принимаю их условия</span></label>
+    <div class="gate-actions">
+      <button class="btn btn-primary" type="button" id="gateOk" disabled>Принять и продолжить</button>
+      <button class="btn btn-ghost" type="button" id="gateNo">Не принимаю</button>
+    </div>
+    <div class="gate-msg" id="gateMsg" role="alert">Без принятия условий пользоваться сайтом нельзя. Если остались вопросы по условиям, напиши в Telegram @D4KRUT.</div>
+  </div>
+</div>
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalT" hidden>
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <h1 id="privacyModalT">Политика конфиденциальности</h1>
+<p class="date-info"><strong>Дата вступления в силу:</strong> 20 ноября 2026 г.</p>
+
+<p>Настоящая Политика конфиденциальности описывает, как TrekDeck ("мы", "нас", "наш") собирает, использует и защищает информацию, которую вы предоставляете при использовании нашего программного обеспечения и веб-сайта.</p>
+
+<h2>1. Какую информацию мы собираем</h2>
+
+<h3>1.1. Информация, которую вы предоставляете нам</h3>
+<ul>
+    <li><strong>Контактная информация:</strong> Когда вы связываетесь с нами через Telegram, Discord или по телефону, мы можем собирать ваше имя, номер телефона, имя пользователя в мессенджерах.</li>
+    <li><strong>Информация о покупках:</strong> При покупке подписки через FunPay мы получаем информацию о транзакции (номер заказа, дата покупки, тип подписки).</li>
+    <li><strong>Ключи активации:</strong> Мы храним информацию о выданных ключах активации и их статусе.</li>
+</ul>
+
+<h3>1.2. Информация, собираемая автоматически</h3>
+<p>TrekDeck работает локально на вашем компьютере и не собирает персональные данные автоматически. Программа не передает данные на удаленные серверы для управления компьютером.</p>
+
+<h2>2. Как мы используем информацию</h2>
+<p>Мы используем собранную информацию для:</p>
+<ul>
+    <li>Обработки и активации ключей подписки</li>
+    <li>Предоставления технической поддержки</li>
+    <li>Связи с вами по вопросам, связанным с вашим аккаунтом или покупками</li>
+    <li>Улучшения нашего продукта и сервиса</li>
+</ul>
+
+<h2>3. Хранение и защита данных</h2>
+<p>Мы принимаем разумные меры для защиты вашей информации от несанкционированного доступа, изменения или уничтожения. Однако ни один метод передачи данных через Интернет или метод электронного хранения не является на 100% безопасным.</p>
+
+<h2>4. Передача данных третьим лицам</h2>
+<p>Мы не продаем, не обмениваем и не передаем третьим лицам вашу персональную информацию, за исключением случаев:</p>
+<ul>
+    <li>Когда это необходимо для предоставления услуг (например, обработка платежей через FunPay)</li>
+    <li>Когда это требуется по закону</li>
+    <li>Для защиты прав и безопасности наших пользователей</li>
+</ul>
+
+<h2>5. Ваши права</h2>
+<p>Вы имеете право:</p>
+<ul>
+    <li>Запросить информацию о том, какие ваши данные мы храним</li>
+    <li>Запросить исправление или удаление ваших данных</li>
+    <li>Отказаться от получения маркетинговых сообщений</li>
+</ul>
+
+<h2>6. Cookies и отслеживание</h2>
+<p>Наш веб-сайт не использует cookies или системы отслеживания. Программа TrekDeck не собирает данные о вашем поведении.</p>
+
+<h2>7. Ссылки на другие сайты</h2>
+<p>Наш сайт может содержать ссылки на другие сайты (FunPay, Discord, Telegram). Мы не несем ответственности за политику конфиденциальности этих сайтов и рекомендуем ознакомиться с их политиками.</p>
+
+<h2>8. Изменения в политике конфиденциальности</h2>
+<p>Мы можем обновлять нашу Политику конфиденциальности время от времени. Мы уведомим вас о любых изменениях, опубликовав новую Политику конфиденциальности на этой странице и обновив "дату вступления в силу".</p>
+
+<h2>9. Контактная информация</h2>
+<p>Если у вас есть вопросы по поводу настоящей Политики конфиденциальности, пожалуйста, свяжитесь с нами:</p>
+<ul>
+    <li>Telegram: <a href="https://t.me/D4KRUT">@D4KRUT</a></li>
+    <li>Discord: <a href="https://discord.gg/7prNTgHnE">Наш Discord сервер</a></li>
+    <li>Телефон: +7 (999) 917-53-65</li>
+</ul>
+  </div>
+</div>
+
+<div class="modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalT" hidden>
+  <div class="modal-box">
+    <button class="modal-x" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <h1 id="termsModalT">Пользовательское соглашение</h1>
+<p class="date-info"><strong>Дата вступления в силу:</strong> 20 ноября 2026 г.</p>
+
+<p>Настоящее Пользовательское соглашение (далее — "Соглашение") регулирует отношения между TrekDeck (далее — "Продавец", "Мы") и физическим лицом (далее — "Покупатель", "Пользователь") по поводу использования программного обеспечения TrekDeck.</p>
+
+<h2>1. Предмет соглашения</h2>
+<p>1.1. Продавец предоставляет Пользователю неисключительную лицензию на использование программного обеспечения TrekDeck на условиях, определенных в настоящем Соглашении.</p>
+<p>1.2. Программное обеспечение TrekDeck представляет собой программу для Windows и сопутствующее мобильное приложение/веб-интерфейс для управления компьютером с мобильного устройства.</p>
+
+<h2>2. Условия использования</h2>
+<p>2.1. Пользователь получает право использовать программное обеспечение на одном персональном компьютере.</p>
+<p>2.2. Ключ активации привязывается к одному компьютеру и не может быть использован на нескольких устройствах одновременно.</p>
+<p>2.3. Пользователь обязуется:</p>
+<ul>
+    <li>Не передавать ключ активации третьим лицам</li>
+    <li>Не пытаться декомпилировать, дизассемблировать или иным образом исследовать программное обеспечение</li>
+    <li>Не использовать программное обеспечение для незаконных целей</li>
+    <li>Соблюдать все применимые законы и нормативные акты</li>
+</ul>
+
+<h2>3. Подписка и оплата</h2>
+<p>3.1. Стоимость и сроки подписки указаны на сайте Продавца и на платформе FunPay.</p>
+<p>3.2. Оплата производится через платформу FunPay в соответствии с их условиями.</p>
+<p>3.3. Срок подписки начинает исчисляться с момента активации ключа на компьютере Пользователя.</p>
+<p>3.4. Доступны следующие типы подписок:</p>
+<ul>
+    <li>1 месяц</li>
+    <li>3 месяца</li>
+    <li>6 месяцев</li>
+    <li>12 месяцев</li>
+    <li>Бессрочная лицензия</li>
+</ul>
+
+<h2>4. Возврат средств</h2>
+<div class="note">
+    <p><strong>Важно:</strong> Поскольку программное обеспечение является цифровым товаром и ключ активации предоставляется немедленно после оплаты, возврат средств возможен только в следующих случаях:</p>
+    <ul>
+        <li>Программное обеспечение не работает по вине Продавца</li>
+        <li>Ключ активации не был предоставлен</li>
+        <li>Технические проблемы, которые не могут быть решены в разумные сроки</li>
+    </ul>
+    <p>В остальных случаях возврат средств не производится.</p>
+</div>
+
+<h2>5. Перенос ключа</h2>
+<p>5.1. Перенос ключа активации на другой компьютер возможен только с разрешения Продавца.</p>
+<p>5.2. Для запроса переноса ключа Пользователь должен связаться с Продавцом через Telegram (@D4KRUT).</p>
+<p>5.3. Продавец оставляет за собой право отказать в переносе ключа, если есть подозрения в нарушении условий Соглашения.</p>
+
+<h2>6. Техническая поддержка</h2>
+<p>6.1. Продавец предоставляет техническую поддержку через Telegram и Discord.</p>
+<p>6.2. Время ответа на запросы поддержки может составлять до 24 часов в рабочие дни.</p>
+<p>6.3. Продавец не гарантирует мгновенное решение всех технических проблем.</p>
+
+<h2>7. Отказ от ответственности</h2>
+<p>7.1. Программное обеспечение предоставляется "как есть" без каких-либо гарантий.</p>
+<p>7.2. Продавец не несет ответственности за:</p>
+<ul>
+    <li>Любые убытки, возникшие в результате использования или невозможности использования программного обеспечения</li>
+    <li>Потерю данных или повреждение системы</li>
+    <li>Совместимость с конкретным оборудованием или программным обеспечением</li>
+    <li>Действия третьих лиц</li>
+</ul>
+
+<h2>8. Предупреждение Windows SmartScreen</h2>
+<p>8.1. Пользователь уведомлен о том, что программное обеспечение не имеет цифровой подписи издателя.</p>
+<p>8.2. При запуске программы Windows может показать предупреждение SmartScreen. Пользователь должен нажать "Подробнее", затем "Выполнить в любом случае".</p>
+<p>8.3. Это предупреждение является стандартным для неподписанного программного обеспечения и не означает, что программа содержит вредоносный код.</p>
+
+<h2>9. Функции буста</h2>
+<p>9.1. Функции буста (ОЗУ, ЦП, FPS) используют стандартные функции Windows.</p>
+<p>9.2. Для полного эффекта рекомендуется запускать программу от имени администратора.</p>
+<p>9.3. Продавец не гарантирует конкретного прироста производительности, так как результат зависит от конфигурации системы и запущенных приложений.</p>
+
+<h2>10. Интеллектуальная собственность</h2>
+<p>10.1. Все права на программное обеспечение TrekDeck принадлежат @D4KRUT.</p>
+<p>10.2. Пользователь не получает прав на исходный код, дизайн или другие компоненты программного обеспечения.</p>
+<p>10.3. Любое копирование, распространение или модификация программного обеспечения без письменного разрешения запрещено.</p>
+
+<h2>11. Изменение условий</h2>
+<p>11.1. Продавец оставляет за собой право изменять условия настоящего Соглашения.</p>
+<p>11.2. Изменения вступают в силу с момента их публикации на сайте Продавца.</p>
+<p>11.3. Продолжение использования программного обеспечения после внесения изменений означает согласие Пользователя с новыми условиями.</p>
+
+<h2>12. Разрешение споров</h2>
+<p>12.1. Все споры решаются путем переговоров.</p>
+<p>12.2. При невозможности достижения согласия спор передается на рассмотрение в суд по месту нахождения Продавца.</p>
+
+<h2>13. Контактная информация</h2>
+<p>По всем вопросам, связанным с настоящим Соглашением, обращайтесь:</p>
+<ul>
+    <li>Telegram: <a href="https://t.me/D4KRUT">@D4KRUT</a></li>
+    <li>Discord: <a href="https://discord.gg/7prNTgHnE">Наш Discord сервер</a></li>
+    <li>Телефон: +7 (999) 917-53-65</li>
+</ul>
+  </div>
+</div>
+
+<a class="tg-fab" href="https://t.me/D4KRUT" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram @D4KRUT"><span>Написать в Telegram</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4L2.9 10.6c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.2-.5-1.8-1.3-1.5zM8.6 13.2l9.4-5.9c.4-.3.8-.1.5.2l-7.7 7-.3 3.2z"/></svg></a>
+<button class="to-top" id="toTop" type="button" aria-label="Наверх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // плавная прокрутка к разделам
+  document.querySelectorAll('[data-go]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      var el = id && document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      closeMenu();
+    });
+  });
+
+  // шапка и мобильное меню
+  var header = document.getElementById('top');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 12); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  var burger = document.getElementById('burger'), mm = document.getElementById('mm');
+  function closeMenu() { burger.setAttribute('aria-expanded', 'false'); mm.classList.remove('open'); }
+  burger.addEventListener('click', function () {
+    var open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open)); mm.classList.toggle('open', open);
+  });
+
+  // появление блоков при прокрутке
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  // подсветка пункта меню текущего раздела
+  var links = document.querySelectorAll('nav.links a');
+  if ('IntersectionObserver' in window) {
+    var secs = ['about', 'preview', 'plans', 'faq', 'contacts'].map(function (id) { return document.getElementById(id); });
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { if (s) so.observe(s); });
+  }
+
+  // FAQ: одновременно открыт один вопрос
+  var qas = document.querySelectorAll('.qa');
+  qas.forEach(function (qa) {
+    qa.querySelector('button').addEventListener('click', function () {
+      var willOpen = !qa.classList.contains('open');
+      qas.forEach(function (o) { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      if (willOpen) { qa.classList.add('open'); qa.querySelector('button').setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  // копирование контактов
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var src = document.querySelector(btn.getAttribute('data-copy'));
+      var text = src.textContent.trim();
+      var done = function () { var old = btn.textContent; btn.textContent = 'Скопировано'; showToast('Скопировано: ' + text); setTimeout(function () { btn.textContent = old; }, 1600); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(src);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Выделено, нажми Ctrl+C'; setTimeout(function () { btn.textContent = 'Скопировать'; }, 2200);
+      };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+
+  // свечение за курсором в hero и подсветка карточек
+  var hero = document.getElementById('hero'), glow = document.getElementById('glow');
+  if (hero && glow && window.matchMedia('(pointer: fine)').matches && !reduce) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      glow.style.setProperty('--mx', (e.clientX - r.left) + 'px'); glow.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--px', (e.clientX - r.left) + 'px'); c.style.setProperty('--py', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  // демо-значения в окне программы (для примера)
+  if (!reduce) {
+    var cpu = 37, ram = 62;
+    var bars = { cpu: document.querySelector('[data-bar="cpu"]'), ram: document.querySelector('[data-bar="ram"]') };
+    var nums = { cpu: document.querySelector('[data-num="cpu"]'), ram: document.querySelector('[data-num="ram"]') };
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    setInterval(function () {
+      cpu = clamp(cpu + (Math.random() * 30 - 15), 12, 88); ram = clamp(ram + (Math.random() * 8 - 4), 48, 78);
+      bars.cpu.style.setProperty('--v', cpu.toFixed(0) + '%'); bars.ram.style.setProperty('--v', ram.toFixed(0) + '%');
+      nums.cpu.textContent = cpu.toFixed(0) + '%'; nums.ram.textContent = ram.toFixed(0) + '%';
+    }, 1600);
+  }
+  // акция: обратный отсчёт до 1 января 2027, после окончания блоки скрываются
+  var promoEnd = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  var promoEls = document.querySelectorAll('[data-promo]');
+  var cdEls = { d: document.getElementById('cd'), h: document.getElementById('ch'), m: document.getElementById('cm'), s: document.getElementById('cs') };
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function tickPromo() {
+    var left = promoEnd - Date.now();
+    if (left <= 0) { promoEls.forEach(function (el) { el.remove(); }); return; }
+    var sec = Math.floor(left / 1000);
+    cdEls.d.textContent = Math.floor(sec / 86400);
+    cdEls.h.textContent = pad2(Math.floor(sec % 86400 / 3600));
+    cdEls.m.textContent = pad2(Math.floor(sec % 3600 / 60));
+    cdEls.s.textContent = pad2(sec % 60);
+    setTimeout(tickPromo, 1000 - Date.now() % 1000);
+  }
+  tickPromo();
+
+  // кнопка «наверх» и уведомление
+  var toTop = document.getElementById('toTop'), toast = document.getElementById('toast'), toastT;
+  window.addEventListener('scroll', function () { toTop.classList.toggle('visible', window.scrollY > 500); }, { passive: true });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('show'); }, 2000); }
+
+  // юридические окна
+  var lastFocus = null;
+  function openModal(id) {
+    var m = document.getElementById(id); if (!m) return;
+    lastFocus = document.activeElement; m.hidden = false; m.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { m.classList.add('show'); });
+    var x = m.querySelector('[data-close]'); if (x) x.focus({ preventScroll: true });
+  }
+  function closeModals() {
+    if (!document.querySelector('.modal:not([hidden])')) return;
+    document.querySelectorAll('.modal:not([hidden])').forEach(function (m) {
+      m.classList.remove('show');
+      setTimeout(function () { m.hidden = true; }, reduce ? 0 : 320);
+    });
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('[data-modal]').forEach(function (b) { b.addEventListener('click', function () { openModal(b.getAttribute('data-modal')); }); });
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('[data-close]')) closeModals(); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModals(); });
+  // согласие с условиями при первом визите
+  var gate = document.getElementById('gate');
+  function setInert(on) {
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el === gate || el.classList.contains('modal') || el.tagName === 'SCRIPT') return;
+      if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
+  }
+  if (document.documentElement.classList.contains('consent-pending')) {
+    setInert(true);
+    var gc = document.getElementById('gateCheck'), go = document.getElementById('gateOk'), gn = document.getElementById('gateNo'), gm = document.getElementById('gateMsg');
+    gc.addEventListener('change', function () { go.disabled = !gc.checked; if (gc.checked) gm.classList.remove('show'); });
+    go.addEventListener('click', function () {
+      if (!gc.checked) return;
+      try { localStorage.setItem('trekdeck-terms', '2026-11-20'); } catch (e) {}
+      document.documentElement.classList.remove('consent-pending');
+      setInert(false); window.scrollTo(0, 0);
+    });
+    gn.addEventListener('click', function () { gm.classList.add('show'); });
+    gate.addEventListener('keydown', function (e) {   // фокус не выходит за пределы окна
+      if (e.key !== 'Tab' || document.querySelector('.modal:not([hidden])')) return;
+      var f = gate.querySelectorAll('button:not([disabled]), input'); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    gc.focus({ preventScroll: true });
+  }
+})();
+</script>
+
+<script>window.XM={caps:'.btn, .to-top',logo:'.mark',maxw:1180};</script>
+<script>
+/* TrekDeck: новогоднее оформление. Снег, сугробы на кнопках, гирлянда, ёлки, шапка на логотипе.
+   Настройка: window.XM = { caps: 'селекторы кнопок', logo: 'селектор логотипа' } до подключения скрипта. */
+(function () {
+  var CFG = window.XM || {};
+  var CAPS = CFG.caps || 'button, .btn';
+  var LOGO = CFG.logo || '.logo-mark, .mark';
+  var KEY = 'trekdeck-festive';
+  var MAXW = CFG.maxw || 0, SHIFT = CFG.shift || '';
+  var off = false;
+  try { off = localStorage.getItem(KEY) === 'off'; } catch (e) {}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- стили ---------- */
+  var cap = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2024%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27a%27%20cx%3D%27.4%27%20cy%3D%27.3%27%20r%3D%27.85%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23eef5ff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23c3d8f3%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27b%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23e9f2ff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23a9c4e8%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%270%27%20y%3D%2715%27%20width%3D%2760%27%20height%3D%279%27%20fill%3D%27url%28%23b%29%27/%3E%3Cellipse%20cx%3D%27-52%27%20cy%3D%2716.2%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%278%27%20cy%3D%2716.2%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%2768%27%20cy%3D%2716.2%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%27-36%27%20cy%3D%2713.2%27%20rx%3D%2713%27%20ry%3D%2710%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2713.2%27%20rx%3D%2713%27%20ry%3D%2710%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%2784%27%20cy%3D%2713.2%27%20rx%3D%2713%27%20ry%3D%2710%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%27-19%27%20cy%3D%2715.2%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%2741%27%20cy%3D%2715.2%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%27101%27%20cy%3D%2715.2%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%27-5%27%20cy%3D%2717.2%27%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%2755%27%20cy%3D%2717.2%27%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%27115%27%20cy%3D%2717.2%27%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27%23b4cbec%27/%3E%3Cellipse%20cx%3D%27-52%27%20cy%3D%2714%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%278%27%20cy%3D%2714%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%2768%27%20cy%3D%2714%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%27-36%27%20cy%3D%2711%27%20rx%3D%2713%27%20ry%3D%2710%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2711%27%20rx%3D%2713%27%20ry%3D%2710%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%2784%27%20cy%3D%2711%27%20rx%3D%2713%27%20ry%3D%2710%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%27-19%27%20cy%3D%2713%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%2741%27%20cy%3D%2713%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%27101%27%20cy%3D%2713%27%20rx%3D%2712%27%20ry%3D%279%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%27-5%27%20cy%3D%2715%27%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%2755%27%20cy%3D%2715%27%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27url%28%23a%29%27/%3E%3Cellipse%20cx%3D%27115%27%20cy%3D%2715%27%20rx%3D%2710%27%20ry%3D%278%27%20fill%3D%27url%28%23a%29%27/%3E%3Ccircle%20cx%3D%276%27%20cy%3D%278%27%20r%3D%27.9%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%275%27%20r%3D%27.9%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%277%27%20r%3D%27.9%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%279%27%20r%3D%27.9%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2729%27%20cy%3D%2713%27%20r%3D%27.9%27%20fill%3D%27%23fff%27/%3E%3C/svg%3E";
+  var css = [
+    '.xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990}',
+    '.xm-cap{position:relative}',
+    '.xm-cap::before{content:"";position:absolute;left:8px;right:8px;bottom:calc(100% - 5px);height:var(--xh,0px);border-radius:12px 12px 5px 5px;pointer-events:none;z-index:2;',
+    ' background:url("' + cap + '") left bottom/auto 100% repeat-x;filter:drop-shadow(0 2.5px 1.5px rgba(0,0,0,.5)) drop-shadow(0 0 3px rgba(190,225,255,.45));transition:height .5s}',
+    '.xm-garland{position:absolute;left:0;right:0;top:0;height:44px;pointer-events:none;z-index:9980;overflow:hidden}',
+    '.xm-garland svg{width:100%;height:100%;display:block}',
+    '.xm-bulb{animation:xmBlink 1.6s ease-in-out infinite}',
+    '@keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35}}',
+    '.xm-tree{position:fixed;bottom:0;pointer-events:none;z-index:9970;opacity:.95}',
+    '.xm-tree.l{left:6px}.xm-tree.r{right:6px}',
+    '.xm-hat{position:absolute;left:-7px;top:-13px;width:130%;pointer-events:none;z-index:3}',
+    '.xm-toggle{position:fixed;top:44px;right:10px;z-index:9995;width:34px;height:34px;border-radius:50%;border:1px solid rgba(125,200,255,.35);',
+    ' background:rgba(11,17,32,.78);color:#bfe3ff;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}',
+    '.xm-toggle:hover{border-color:#38bdf8}',
+    '.xm-toggle:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}',
+    'html.xm-off .xm-snow,html.xm-off .xm-garland,html.xm-off .xm-tree,html.xm-off .xm-hat{display:none}',
+    'html.xm-off .xm-cap::before{display:none}',
+    
+    '@media(prefers-reduced-motion:reduce){.xm-bulb{animation:none}}'
+  ].join('\n');
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  if (off) document.documentElement.classList.add('xm-off');
+
+  /* ---------- SVG-украшения ---------- */
+  function tree(cls) {
+    var d = document.createElement('div'); d.className = 'xm-tree ' + cls;
+    var balls = [[50,38,'#ef4444'],[38,62,'#fbbf24'],[64,70,'#38bdf8'],[30,92,'#f472b6'],[56,98,'#ef4444'],[76,100,'#fbbf24'],[44,118,'#38bdf8'],[22,118,'#fbbf24'],[70,124,'#f472b6']];
+    var s = "<svg viewBox='0 0 100 150' xmlns='http://www.w3.org/2000/svg'>" +
+      "<rect x='44' y='132' width='12' height='16' rx='2' fill='#7c4a22'/>" +
+      "<path d='M50 6L72 44H60L82 80H68L92 122H8L32 80H18L40 44H28Z' fill='#15803d'/>" +
+      "<path d='M50 6L62 28L50 24L38 28Z' fill='#22c55e' opacity='.6'/>" +
+      "<path d='M32 80Q50 88 68 80M28 44Q50 52 72 44M18 122Q50 132 82 122' stroke='#fff' stroke-width='3.2' fill='none' opacity='.9' stroke-linecap='round'/>" +
+      "<path d='M50 0L53 7L60 8L55 13L56 20L50 16L44 20L45 13L40 8L47 7Z' fill='#fbbf24'/>";
+    balls.forEach(function (b, i) {
+      s += "<circle cx='" + b[0] + "' cy='" + b[1] + "' r='4.2' fill='" + b[2] + "'/><circle cx='" + (b[0]-1.4) + "' cy='" + (b[1]-1.4) + "' r='1.2' fill='#fff' opacity='.8'/>";
+    });
+    return d.innerHTML = s + '</svg>', d;
+  }
+  function hat() {
+    var d = document.createElement('div'); d.className = 'xm-hat';
+    d.innerHTML = "<svg viewBox='0 0 60 40' xmlns='http://www.w3.org/2000/svg'><path d='M6 32Q10 6 36 4Q30 16 54 30Q30 36 6 32Z' fill='#ef4444'/><path d='M10 24Q30 14 50 28' stroke='#b91c1c' stroke-width='2' fill='none'/><rect x='2' y='28' width='54' height='9' rx='4.5' fill='#fff'/><circle cx='38' cy='4' r='5' fill='#fff'/></svg>";
+    return d;
+  }
+  var COL = ['#ef4444', '#fbbf24', '#38bdf8', '#22c55e', '#f472b6'];
+  function garland() {
+    var w = Math.max(320, document.documentElement.clientWidth), n = Math.round(w / 46), seg = w / n, p = '';
+    var y = function (i) { return 6 + (i % 2 ? 11 : 3); };
+    var path = 'M0 4';
+    var bulbs = '';
+    for (var i = 0; i < n; i++) {
+      var x0 = i * seg, x1 = (i + 1) * seg, mid = (x0 + x1) / 2;
+      path += ' Q' + mid + ' 22 ' + x1 + ' 4';
+      var bx = mid, by = 14.5, c = COL[i % COL.length];
+      var ball = (i % 5 === 2);
+      if (ball) {
+        bulbs += "<line x1='" + bx + "' y1='13' x2='" + bx + "' y2='19' stroke='#9ca3af' stroke-width='1.2'/>" +
+          "<circle cx='" + bx + "' cy='25' r='6' fill='" + c + "'/><circle cx='" + (bx-2) + "' cy='23' r='1.6' fill='#fff' opacity='.8'/><rect x='" + (bx-2) + "' y='17' width='4' height='3' fill='#fbbf24'/>";
+      } else {
+        bulbs += "<g class='xm-bulb' style='animation-delay:" + ((i % 5) * .32) + "s'><ellipse cx='" + bx + "' cy='" + (by + 5) + "' rx='4.6' ry='6.4' fill='" + c + "'/>" +
+          "<ellipse cx='" + bx + "' cy='" + (by + 5) + "' rx='9' ry='10' fill='" + c + "' opacity='.22'/></g>" +
+          "<rect x='" + (bx-2.4) + "' y='" + (by-3) + "' width='4.8' height='4.5' rx='1' fill='#475569'/>";
+      }
+    }
+    var d = document.createElement('div'); d.className = 'xm-garland';
+    d.innerHTML = "<svg viewBox='0 0 " + w + " 44' preserveAspectRatio='none'><path d='" + path + "' stroke='#334155' stroke-width='2' fill='none'/>" + bulbs + '</svg>';
+    return d;
+  }
+
+  /* ---------- сборка ---------- */
+  var gl = garland(); document.body.appendChild(gl);
+  var tl = tree('l'), tr = tree('r'); document.body.appendChild(tl); document.body.appendChild(tr);
+  function placeTrees() {
+    var w = document.documentElement.clientWidth, m = MAXW ? (w - MAXW) / 2 - 12 : 0, sz = Math.min(150, m);
+    [tl, tr].forEach(function (t) { if (sz < 56) t.style.display = 'none'; else { t.style.display = ''; t.style.width = sz + 'px'; } });
+  }
+  placeTrees();
+  if (SHIFT) { var sh = document.createElement('style'); sh.textContent = SHIFT + '{margin-top:26px !important}html.xm-off ' + SHIFT + '{margin-top:0 !important}'; document.head.appendChild(sh); }
+  var rz; window.addEventListener('resize', function () { placeTrees();
+    clearTimeout(rz); rz = setTimeout(function () { var g = garland(); document.body.replaceChild(g, gl); gl = g; }, 200);
+  });
+  function decorate() {
+    document.querySelectorAll(LOGO).forEach(function (el) {
+      if (el.querySelector('.xm-hat')) return;
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      
+    });
+  }
+  var caps = [];
+  function scan() {
+    var list = document.querySelectorAll(CAPS), seen = new Set(caps.map(function (c) { return c.el; }));
+    list.forEach(function (el) {
+      if (seen.has(el) || el.classList.contains('xm-toggle')) return;
+      el.classList.add('xm-cap');
+      el.style.setProperty('--xh', '6px');
+      caps.push({ el: el, h: 6, r: null });
+    });
+  }
+  decorate(); scan();
+  new MutationObserver(function () { decorate(); scan(); }).observe(document.body, { childList: true, subtree: true });
+
+  /* ---------- переключатель ---------- */
+  var tg = document.createElement('button'); tg.className = 'xm-toggle'; tg.type = 'button';
+  function paintToggle() { tg.textContent = off ? '☃' : '❄'; tg.title = off ? 'Включить новогоднее оформление' : 'Выключить новогоднее оформление'; tg.setAttribute('aria-label', tg.title); }
+  tg.onclick = function () {
+    off = !off; document.documentElement.classList.toggle('xm-off', off);
+    try { localStorage.setItem(KEY, off ? 'off' : 'on'); } catch (e) {}
+    paintToggle(); if (!off) loop();
+  };
+  paintToggle(); document.body.appendChild(tg);
+
+  /* ---------- снег ---------- */
+  var cv = document.createElement('canvas'); cv.className = 'xm-snow'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), flakes = [], last = 0, raf = 0;
+  function size() {
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.min(110, Math.round(W / 13)); while (flakes.length < n) flakes.push(mk(true)); flakes.length = n;
+  }
+  function mk(any) { return { x: Math.random() * W, y: any ? Math.random() * H : -8, r: 1.2 + Math.random() * 2.8, v: 28 + Math.random() * 46, p: Math.random() * 6.28, a: .5 + Math.random() * .5 }; }
+  size(); addEventListener('resize', size);
+  function rects() {
+    caps.forEach(function (c) {
+      if (!c.el.isConnected) { c.r = null; return; }
+      var b = c.el.getBoundingClientRect(); c.r = (b.width > 20 && b.bottom > 0 && b.top < H && getComputedStyle(c.el).visibility !== 'hidden' && b.height > 0) ? b : null;
+    });
+  }
+  setInterval(function () { if (!off) rects(); }, 400);
+  function step(ts) {
+    if (off || document.hidden) { raf = 0; return; }
+    var dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i], py = f.y;
+      f.y += f.v * dt; f.p += dt * 1.3; f.x += Math.sin(f.p) * 16 * dt;
+      for (var k = 0; k < caps.length; k++) {
+        var c = caps[k], r = c.r; if (!r) continue;
+        if (py < r.top && f.y >= r.top && f.x > r.left && f.x < r.right) {
+          if (c.h < 17) { c.h = Math.min(17, c.h + .42); c.el.style.setProperty('--xh', c.h.toFixed(2) + 'px'); }
+          f.y = H + 20; break;
+        }
+      }
+      if (f.y > H + 6 || f.x < -10 || f.x > W + 10) { var n = mk(false); flakes[i] = n; f = n; }
+      ctx.globalAlpha = f.a; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+      if (f.r > 2.6) { ctx.globalAlpha = f.a * .12; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 2, 0, 6.2832); ctx.fill(); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+  function loop() { if (!raf && !off && !reduce) { rects(); raf = requestAnimationFrame(step); } }
+  document.addEventListener('visibilitychange', loop);
+  rects(); loop();
+  if (reduce) { /* без анимации: небольшие сугробы остаются, снег не идёт */
+    caps.forEach(function (c) { c.el.style.setProperty('--xh', '9px'); });
+  }
+})();
+
+</script>
+</body>
+</html>
